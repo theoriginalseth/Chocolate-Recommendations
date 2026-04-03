@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cigar & Chocolate Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cigar & Chocolate Companion</h1>
+            <p class="subtitle">Find the perfect cigar and spirit pairing for your chocolate experience</p>
+        </header>
+
+        <main>
+            <!-- Flavor Selection -->
+            <section class="flavor-section">
+                <h2>Choose a Chocolate Flavor</h2>
+                <div class="flavor-grid" id="flavorGrid">
+                    <!-- Flavors will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Options -->
+            <section class="options-section" id="optionsSection" style="display: none;">
+                <h2>What would you like?</h2>
+                <div class="options-container">
+                    <label class="option-label">
+                        <input type="checkbox" id="includeCigar" checked>
+                        <span>Cigar Recommendation</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="checkbox" id="includeAlcohol" checked>
+                        <span>Spirit/Alcohol Recommendation</span>
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="getRecommendation()">Get Recommendations</button>
+            </section>
+
+            <!-- Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Your Pairing Recommendations</h2>
+                
+                <!-- Flavor Header -->
+                <div class="flavor-header">
+                    <h3 id="flavorName"></h3>
+                    <p id="flavorDescription"></p>
+                </div>
+
+                <!-- Cigar Recommendations -->
+                <div class="recommendations" id="cigarRecommendations" style="display: none;">
+                    <h3>Cigar Pairings</h3>
+                    <div class="recommendation-list" id="cigarList">
+                        <!-- Cigars will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Alcohol Recommendations -->
+                <div class="recommendations" id="alcoholRecommendations" style="display: none;">
+                    <h3>Spirit & Alcohol Pairings</h3>
+                    <div class="recommendation-list" id="alcoholList">
+                        <!-- Spirits will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <button class="btn btn-secondary" onclick="resetSelection()">← Choose Another Flavor</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Enjoy responsibly. Recommended for adults 21+</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
